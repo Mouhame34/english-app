@@ -10,18 +10,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: repo
       - uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
-          channel: 'stable'
-      - run: flutter create --platforms=android --project-name english_app .
-      - run: flutter pub get
-      - run: flutter build apk --release
+          flutter-version: 3.24.0
+          channel: stable
+      - run: |
+          mkdir -p app
+          cd app
+          flutter create --platforms=android --project-name english_app .
+          rm -rf lib
+          cp -r ../repo/lib ./lib
+          if [ -f ../repo/pubspec.yaml ]; then cp ../repo/pubspec.yaml ./pubspec.yaml; fi
+          flutter pub get
+          flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: English-App-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
