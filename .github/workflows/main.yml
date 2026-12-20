@@ -1,35 +1,27 @@
-name: Build English App APK
+name: Build Learn English with Abdo APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: repo
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.24.0
+          flutter-version: '3.24.0'
           channel: stable
-      - run: |
-          mkdir -p app
-          cd app
-          flutter create --platforms=android --project-name english_app .
-          rm -rf lib
-          cp -r ../repo/lib ./lib
-          if [ -f ../repo/pubspec.yaml ]; then cp ../repo/pubspec.yaml ./pubspec.yaml; fi
-          flutter pub get
-          flutter build apk --release
+      - run: flutter create --platforms=android --org com.abdo.learnenglish .
+      - run: flutter pub get
+      - run: flutter build apk --release --no-tree-shake-icons
       - uses: actions/upload-artifact@v4
         with:
-          name: English-App-APK
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          name: Learn-English-with-Abdo-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
