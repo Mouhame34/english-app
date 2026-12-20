@@ -17,7 +17,75 @@ class EnglishApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: const HomeScreen(),
+      home: const SplashScreen(),
+    );
+  }
+}
+
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key});
+
+  void _goHome(BuildContext context) {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [scheme.primary, scheme.primaryContainer],
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.school_rounded, size: 84, color: scheme.onPrimary),
+                const SizedBox(height: 20),
+                Text(
+                  'English App',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        color: scheme.onPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.25),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Text(
+                    'Created by Yahiaoui Mohamed Abdelrahman',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: 36),
+                FilledButton.tonal(
+                  onPressed: () => _goHome(context),
+                  child: const Text('دخول للتطبيق'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -38,7 +106,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   static const List<WordItem> allWords = [
-    // الفواكه والخضار
     WordItem('Apple', 'تفاح', 'فواكه وخضار'),
     WordItem('Banana', 'موز', 'فواكه وخضار'),
     WordItem('Orange', 'برتقال', 'فواكه وخضار'),
@@ -86,7 +153,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Parsley', 'بقدونس', 'فواكه وخضار'),
     WordItem('Celery', 'كرفس', 'فواكه وخضار'),
 
-    // الطعام والمشروبات
     WordItem('Food', 'طعام', 'طعام ومشروبات'),
     WordItem('Bread', 'خبز', 'طعام ومشروبات'),
     WordItem('Rice', 'أرز', 'طعام ومشروبات'),
@@ -173,7 +239,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Breadstick', 'أصابع الخبز', 'طعام ومشروبات'),
     WordItem('Brioche', 'بريوش', 'طعام ومشروبات'),
 
-    // الحلويات والمكسرات
     WordItem('Cake', 'كعكة', 'حلويات ومكسرات'),
     WordItem('Chocolate', 'شوكولاتة', 'حلويات ومكسرات'),
     WordItem('Ice cream', 'مثلجات', 'حلويات ومكسرات'),
@@ -224,7 +289,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Flax seeds', 'بذور الكتان', 'حلويات ومكسرات'),
     WordItem('Chestnut', 'كستناء', 'حلويات ومكسرات'),
 
-    // المطعم والطعم
     WordItem('Restaurant', 'مطعم', 'مطعم وطعم'),
     WordItem('Menu', 'قائمة الطعام', 'مطعم وطعم'),
     WordItem('Waiter', 'نادل', 'مطعم وطعم'),
@@ -256,7 +320,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Sour', 'حامض', 'مطعم وطعم'),
     WordItem('Bitter', 'مرّ', 'مطعم وطعم'),
 
-    // الأفعال
     WordItem('Accept', 'يقبل', 'أفعال'),
     WordItem('Refuse', 'يرفض', 'أفعال'),
     WordItem('Allow', 'يسمح', 'أفعال'),
@@ -318,7 +381,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Produce', 'ينتج', 'أفعال'),
     WordItem('Manufacture', 'يصنّع', 'أفعال'),
 
-    // الصفات والظروف
     WordItem('Above', 'فوق', 'صفات وظروف'),
     WordItem('Below', 'أسفل', 'صفات وظروف'),
     WordItem('Across', 'عبر', 'صفات وظروف'),
@@ -420,7 +482,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Cloudy', 'غائم', 'صفات وظروف'),
     WordItem('Stormy', 'عاصف', 'صفات وظروف'),
 
-    // الطبيعة والطقس
     WordItem('Sunny', 'مشمس', 'طبيعة وطقس'),
     WordItem('Rainy', 'ممطر', 'طبيعة وطقس'),
     WordItem('Snowy', 'مثلج', 'طبيعة وطقس'),
@@ -462,7 +523,6 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Boulder', 'صخرة كبيرة', 'طبيعة وطقس'),
     WordItem('Soil', 'تربة', 'طبيعة وطقس'),
 
-    // المنزل والبناء
     WordItem('Apartment', 'شقة', 'منزل وبناء'),
     WordItem('Mansion', 'قصر سكني', 'منزل وبناء'),
     WordItem('Cottage', 'كوخ', 'منزل وبناء'),
@@ -530,324 +590,4 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Household', 'منزلي', 'منزل وبناء'),
     WordItem('Property', 'عقار', 'منزل وبناء'),
     WordItem('Neighborhood', 'حي', 'منزل وبناء'),
-    WordItem('Residence', 'مسكن', 'منزل وبناء'),
-    WordItem('Household chores', 'أعمال منزلية', 'منزل وبناء'),
-    WordItem('Rent', 'إيجار', 'منزل وبناء'),
-    WordItem('Landlord', 'مالك العقار', 'منزل وبناء'),
-    WordItem('Tenant', 'مستأجر', 'منزل وبناء'),
-    WordItem('Keyhole', 'ثقب المفتاح', 'منزل وبناء'),
-    WordItem('Doorknob', 'مقبض الباب', 'منزل وبناء'),
-    WordItem('Doorbell', 'جرس الباب', 'منزل وبناء'),
-    WordItem('Doorstep', 'عتبة الباب', 'منزل وبناء'),
-    WordItem('Handrail', 'درابزين', 'منزل وبناء'),
-    WordItem('Railing', 'حاجز', 'منزل وبناء'),
-    WordItem('Garage', 'مرآب', 'منزل وبناء'),
-    WordItem('Driveway', 'مدخل السيارات', 'منزل وبناء'),
-    WordItem('Backyard', 'فناء خلفي', 'منزل وبناء'),
-    WordItem('Front yard', 'ساحة أمامية', 'منزل وبناء'),
-    WordItem('Garden hose', 'خرطوم الحديقة', 'منزل وبناء'),
-    WordItem('Flowerpot', 'أصيص زهور', 'منزل وبناء'),
-    WordItem('Lawn', 'عشب الحديقة', 'منزل وبناء'),
-    WordItem('Hedge', 'سياج نباتي', 'منزل وبناء'),
-    WordItem('Fountain', 'نافورة', 'منزل وبناء'),
-    WordItem('Patio', 'فناء مرصوف', 'منزل وبناء'),
-    WordItem('Pergola', 'عريشة', 'منزل وبناء'),
-    WordItem('Shed', 'كوخ تخزين', 'منزل وبناء'),
-    WordItem('Workshop', 'ورشة', 'منزل وبناء'),
-    WordItem('Storage', 'تخزين', 'منزل وبناء'),
-    WordItem('Warehouse', 'مستودع', 'منزل وبناء'),
-    WordItem('Apartment building', 'مبنى شقق', 'منزل وبناء'),
-    WordItem('Skyscraper', 'ناطحة سحاب', 'منزل وبناء'),
-    WordItem('Construction', 'بناء', 'منزل وبناء'),
-    WordItem('Architecture', 'هندسة معمارية', 'منزل وبناء'),
-    WordItem('Blueprint', 'مخطط هندسي', 'منزل وبناء'),
-    WordItem('Renovation', 'تجديد', 'منزل وبناء'),
-    WordItem('Maintenance', 'صيانة', 'منزل وبناء'),
-  ];
-
-  static const List<String> categories = [
-    'الكل',
-    'فواكه وخضار',
-    'طعام ومشروبات',
-    'حلويات ومكسرات',
-    'مطعم وطعم',
-    'أفعال',
-    'صفات وظروف',
-    'طبيعة وطقس',
-    'منزل وبناء',
-  ];
-
-  String selectedCategory = 'الكل';
-  String query = '';
-  int cardIndex = 0;
-  bool showMeaning = false;
-  final Set<String> learned = {};
-
-  int quizScore = 0;
-  int quizTotal = 0;
-  int quizIndex = 0;
-  List<String> quizOptions = [];
-  String? quizFeedback;
-  final Random _rng = Random();
-
-  List<WordItem> get filteredWords {
-    final q = query.trim().toLowerCase();
-    return allWords.where((w) {
-      final catOk = selectedCategory == 'الكل' || w.category == selectedCategory;
-      if (!catOk) return false;
-      if (q.isEmpty) return true;
-      return w.en.toLowerCase().contains(q) || w.ar.contains(q);
-    }).toList();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _prepareQuiz(0);
-  }
-
-  void _prepareQuiz(int idx) {
-    final pool = filteredWords;
-    if (pool.isEmpty) {
-      quizOptions = [];
-      return;
-    }
-    final safeIdx = idx % pool.length;
-    final current = pool[safeIdx];
-    final distractors = allWords
-        .where((w) => w.ar != current.ar)
-        .map((w) => w.ar)
-        .toSet()
-        .toList()
-      ..shuffle(_rng);
-    quizIndex = safeIdx;
-    quizOptions = [current.ar, ...distractors.take(3)]..shuffle(_rng);
-  }
-
-  void _checkAnswer(String opt) {
-    final pool = filteredWords;
-    if (pool.isEmpty) return;
-    final current = pool[quizIndex % pool.length];
-    final ok = opt == current.ar;
-    setState(() {
-      quizTotal++;
-      if (ok) {
-        quizScore++;
-        quizFeedback = 'صحيح! ${current.en} = ${current.ar}';
-      } else {
-        quizFeedback = 'خطأ، الصحيحة: ${current.ar}';
-      }
-      _prepareQuiz(quizIndex + 1);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final pool = filteredWords;
-    final currentCard = pool.isEmpty ? null : pool[cardIndex % pool.length];
-
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text('تعلّم الإنجليزية (${learned.length}/${allWords.length})'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(icon: Icon(Icons.style), text: 'البطاقات'),
-              Tab(icon: Icon(Icons.quiz), text: 'كويز'),
-              Tab(icon: Icon(Icons.list), text: 'القاموس'),
-            ],
-          ),
-        ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
-              child: TextField(
-                decoration: const InputDecoration(
-                  hintText: 'ابحث بالإنجليزية أو العربية...',
-                  prefixIcon: Icon(Icons.search),
-                  border: OutlineInputBorder(),
-                  isDense: true,
-                ),
-                onChanged: (val) {
-                  setState(() {
-                    query = val;
-                    cardIndex = 0;
-                    showMeaning = false;
-                    quizFeedback = null;
-                    _prepareQuiz(0);
-                  });
-                },
-              ),
-            ),
-            SizedBox(
-              height: 48,
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (context, i) {
-                  final cat = categories[i];
-                  return ChoiceChip(
-                    label: Text(cat),
-                    selected: cat == selectedCategory,
-                    onSelected: (_) {
-                      setState(() {
-                        selectedCategory = cat;
-                        cardIndex = 0;
-                        showMeaning = false;
-                        quizFeedback = null;
-                        _prepareQuiz(0);
-                      });
-                    },
-                  );
-                },
-              ),
-            ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  // 1. البطاقات
-                  currentCard == null
-                      ? const Center(child: Text('ما كاين حتى كلمة مطابقة'))
-                      : Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '${currentCard.category} • ${(cardIndex % pool.length) + 1}/${pool.length}',
-                                style: Theme.of(context).textTheme.labelLarge,
-                              ),
-                              const SizedBox(height: 10),
-                              SizedBox(
-                                width: double.infinity,
-                                child: Card(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(24),
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          currentCard.en,
-                                          style: Theme.of(context).textTheme.headlineMedium,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        const SizedBox(height: 14),
-                                        Text(
-                                          showMeaning ? currentCard.ar : 'اضغط إظهار المعنى',
-                                          style: Theme.of(context).textTheme.titleLarge,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Wrap(
-                                spacing: 10,
-                                runSpacing: 10,
-                                alignment: WrapAlignment.center,
-                                children: [
-                                  FilledButton(
-                                    onPressed: () => setState(() => showMeaning = !showMeaning),
-                                    child: Text(showMeaning ? 'إخفاء' : 'إظهار المعنى'),
-                                  ),
-                                  OutlinedButton(
-                                    onPressed: () => setState(() => learned.add(currentCard.en)),
-                                    child: Text(
-                                      learned.contains(currentCard.en) ? 'محفوظة ✓' : 'حفظت الكلمة',
-                                    ),
-                                  ),
-                                  FilledButton.tonal(
-                                    onPressed: () => setState(() {
-                                      cardIndex = (cardIndex + 1) % pool.length;
-                                      showMeaning = false;
-                                    }),
-                                    child: const Text('التالية'),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-
-                  // 2. الكويز
-                  pool.isEmpty
-                      ? const Center(child: Text('ما كاين حتى سؤال'))
-                      : Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text('النقاط: $quizScore / $quizTotal',
-                                  style: Theme.of(context).textTheme.titleLarge),
-                              const SizedBox(height: 14),
-                              Text(
-                                'ما معنى: ${pool[quizIndex % pool.length].en}؟',
-                                style: Theme.of(context).textTheme.headlineSmall,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 20),
-                              ...quizOptions.map(
-                                (opt) => Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: SizedBox(
-                                    width: double.infinity,
-                                    child: ElevatedButton(
-                                      onPressed: () => _checkAnswer(opt),
-                                      child: Text(opt),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              if (quizFeedback != null)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 10),
-                                  child: Text(
-                                    quizFeedback!,
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-
-                  // 3. القاموس الكامل
-                  ListView.separated(
-                    itemCount: pool.length,
-                    separatorBuilder: (_, __) => const Divider(height: 1),
-                    itemBuilder: (context, i) {
-                      final w = pool[i];
-                      final isLearned = learned.contains(w.en);
-                      return ListTile(
-                        title: Text(w.en),
-                        subtitle: Text('${w.ar} • ${w.category}'),
-                        trailing: IconButton(
-                          icon: Icon(
-                            isLearned ? Icons.check_circle : Icons.radio_button_unchecked,
-                            color: isLearned ? Colors.green : null,
-                          ),
-                          onPressed: () => setState(() {
-                            if (isLearned) {
-                              learned.remove(w.en);
-                            } else {
-                              learned.add(w.en);
-                            }
-                          }),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+    WordItem('Residence',
