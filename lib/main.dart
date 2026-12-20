@@ -34,38 +34,41 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [scheme.primary, scheme.primaryContainer],
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [scheme.primary, scheme.primaryContainer],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(28),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.school_rounded, size: 88, color: scheme.onPrimary),
-                const SizedBox(height: 20),
-                Text(
-                  'Learn English with Abdo',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        color: scheme.onPrimary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 36),
-                FilledButton.tonal(
-                  onPressed: () => _goHome(context),
-                  child: const Text('دخول للتطبيق'),
-                ),
-              ],
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(28),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.school_rounded, size: 88, color: scheme.onPrimary),
+                  const SizedBox(height: 20),
+                  Text(
+                    'Learn English with Abdo',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          color: scheme.onPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 36),
+                  FilledButton.tonal(
+                    onPressed: () => _goHome(context),
+                    child: const Text('دخول للتطبيق'),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -81,14 +84,34 @@ class WordItem {
   const WordItem(this.en, this.ar, this.category);
 }
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
+class PhraseItem {
+  final String en;
+  final String ar;
+  final String tag;
+  const PhraseItem(this.en, this.ar, this.tag);
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class AppPhrases {
+  static const List<PhraseItem> romanticPhrases = [
+    PhraseItem("You're my favorite person.", 'أنت الشخص المفضل لدي.', 'تعبير يومي'),
+    PhraseItem("I miss you more than words can say.", 'أشتاق إليك أكثر مما تصفه الكلمات.', 'شوق'),
+    PhraseItem("You make every day brighter.", 'تجعل كل يوم أكثر إشراقاً.', 'امتنان'),
+    PhraseItem("I'm so lucky to have you.", 'أنا محظوظ جداً بوجودك.', 'تقدير'),
+    PhraseItem("You still give me butterflies.", 'ما زلت تجعل قلبي يخفق بشدة.', 'غزل'),
+    PhraseItem("Home is wherever I'm with you.", 'الوطن هو حيثما كنت معك.', 'انتماء'),
+    PhraseItem("I fall for you a little more every day.", 'أقع في حبك أكثر قليلاً كل يوم.', 'حب'),
+    PhraseItem("You're my safe place.", 'أنت ملاذي الآمن.', 'أمان'),
+    PhraseItem("Can I have this dance with you?", 'هل يمكنني مشاركتك هذه الرقصة؟', 'لحظة خاصة'),
+    PhraseItem("I love the way you laugh.", 'أحب طريقتك في الضحك.', 'تفاصيل'),
+    PhraseItem("In a sea of people, my eyes always search for you.", 'وسط حشد من الناس، عيناي تبحثان عنك دائماً.', 'شاعري'),
+    PhraseItem("You're the best part of my day.", 'أنت أجمل جزء في يومي.', 'تعبير يومي'),
+    PhraseItem("Forever sounds good with you.", 'الأبد يبدو جميلاً معك.', 'وعد'),
+    PhraseItem("I just wanted to hear your voice.", 'أردت فقط أن أسمع صوتك.', 'شوق'),
+    PhraseItem("You mean the world to me.", 'أنت تعني لي العالم بأسره.', 'حب'),
+  ];
+}
+
+class AppWords {
   static const List<WordItem> allWords = [
     // الفواكه والخضار
     WordItem('Apple', 'تفاح', 'فواكه وخضار'),
@@ -239,162 +262,4 @@ class _HomeScreenState extends State<HomeScreen> {
     WordItem('Pupil', 'حدقة العين', 'جسم الإنسان'),
     WordItem('Iris', 'قزحية العين', 'جسم الإنسان'),
     WordItem('Cheek', 'خد', 'جسم الإنسان'),
-    WordItem('Chin', 'ذقن', 'جسم الإنسان'),
-    WordItem('Jaw', 'فك', 'جسم الإنسان'),
-    WordItem('Temple', 'صدغ', 'جسم الإنسان'),
-    WordItem('Nostril', 'فتحة الأنف', 'جسم الإنسان'),
-    WordItem('Lip', 'شفة', 'جسم الإنسان'),
-    WordItem('Tongue', 'لسان', 'جسم الإنسان'),
-    WordItem('Gum', 'لثة', 'جسم الإنسان'),
-    WordItem('Tooth', 'سن', 'جسم الإنسان'),
-    WordItem('Throat', 'حلق', 'جسم الإنسان'),
-    WordItem('Neck', 'رقبة', 'جسم الإنسان'),
-    WordItem('Collarbone', 'عظمة الترقوة', 'جسم الإنسان'),
-    WordItem('Shoulder', 'كتف', 'جسم الإنسان'),
-    WordItem('Armpit', 'إبط', 'جسم الإنسان'),
-    WordItem('Elbow', 'مرفق', 'جسم الإنسان'),
-    WordItem('Wrist', 'معصم', 'جسم الإنسان'),
-    WordItem('Palm', 'راحة اليد', 'جسم الإنسان'),
-    WordItem('Thumb', 'إبهام', 'جسم الإنسان'),
-    WordItem('Index finger', 'سبابة', 'جسم الإنسان'),
-    WordItem('Middle finger', 'إصبع الوسطى', 'جسم الإنسان'),
-    WordItem('Ring finger', 'بنصر', 'جسم الإنسان'),
-    WordItem('Little finger', 'خنصر', 'جسم الإنسان'),
-    WordItem('Fingernail', 'ظفر', 'جسم الإنسان'),
-    WordItem('Knuckle', 'مفصل الإصبع', 'جسم الإنسان'),
-    WordItem('Chest', 'صدر', 'جسم الإنسان'),
-    WordItem('Rib', 'ضلع', 'جسم الإنسان'),
-    WordItem('Waist', 'خصر', 'جسم الإنسان'),
-    WordItem('Abdomen', 'بطن', 'جسم الإنسان'),
-    WordItem('Navel', 'سرة', 'جسم الإنسان'),
-    WordItem('Hip', 'ورك', 'جسم الإنسان'),
-    WordItem('Thigh', 'فخذ', 'جسم الإنسان'),
-    WordItem('Knee', 'ركبة', 'جسم الإنسان'),
-    WordItem('Kneecap', 'صابونة الركبة', 'جسم الإنسان'),
-    WordItem('Shin', 'قصبة الساق', 'جسم الإنسان'),
-    WordItem('Calf', 'ربلة الساق', 'جسم الإنسان'),
-    WordItem('Ankle', 'كاحل', 'جسم الإنسان'),
-    WordItem('Heel', 'كعب القدم', 'جسم الإنسان'),
-    WordItem('Sole', 'باطن القدم', 'جسم الإنسان'),
-    WordItem('Toe', 'إصبع القدم', 'جسم الإنسان'),
-    WordItem('Spine', 'عمود فقري', 'جسم الإنسان'),
-    WordItem('Skull', 'جمجمة', 'جسم الإنسان'),
-    WordItem('Skeleton', 'هيكل عظمي', 'جسم الإنسان'),
-    WordItem('Muscle', 'عضلة', 'جسم الإنسان'),
-    WordItem('Tendon', 'وتر', 'جسم الإنسان'),
-    WordItem('Ligament', 'رباط', 'جسم الإنسان'),
-    WordItem('Cartilage', 'غضروف', 'جسم الإنسان'),
-    WordItem('Joint', 'مفصل', 'جسم الإنسان'),
-    WordItem('Nerve', 'عصب', 'جسم الإنسان'),
-    WordItem('Brain', 'دماغ', 'جسم الإنسان'),
-    WordItem('Heartbeat', 'نبض القلب', 'جسم الإنسان'),
-    WordItem('Lung', 'رئة', 'جسم الإنسان'),
-    WordItem('Liver', 'كبد', 'جسم الإنسان'),
-    WordItem('Kidney', 'كلية', 'جسم الإنسان'),
-    WordItem('Stomach', 'معدة', 'جسم الإنسان'),
-    WordItem('Intestine', 'أمعاء', 'جسم الإنسان'),
-    WordItem('Pancreas', 'بنكرياس', 'جسم الإنسان'),
-    WordItem('Spleen', 'طحال', 'جسم الإنسان'),
-    WordItem('Bladder', 'مثانة', 'جسم الإنسان'),
-    WordItem('Esophagus', 'مريء', 'جسم الإنسان'),
-    WordItem('Artery', 'شريان', 'جسم الإنسان'),
-    WordItem('Vein', 'وريد', 'جسم الإنسان'),
-    WordItem('Blood vessel', 'وعاء دموي', 'جسم الإنسان'),
-    WordItem('Bloodstream', 'مجرى الدم', 'جسم الإنسان'),
-    WordItem('Immune system', 'جهاز المناعة', 'جسم الإنسان'),
-
-    // الطب والصحة
-    WordItem('Doctor', 'طبيب', 'الطب والصحة'),
-    WordItem('Surgeon', 'جرّاح', 'الطب والصحة'),
-    WordItem('Dentist', 'طبيب أسنان', 'الطب والصحة'),
-    WordItem('Pharmacist', 'صيدلي', 'الطب والصحة'),
-    WordItem('Nurse', 'ممرض', 'الطب والصحة'),
-    WordItem('Pediatrician', 'طبيب أطفال', 'الطب والصحة'),
-    WordItem('Dermatologist', 'طبيب جلدية', 'الطب والصحة'),
-    WordItem('Cardiologist', 'طبيب قلب', 'الطب والصحة'),
-    WordItem('Ambulance', 'سيارة إسعاف', 'الطب والصحة'),
-    WordItem('Hospital', 'مستشفى', 'الطب والصحة'),
-    WordItem('Clinic', 'عيادة', 'الطب والصحة'),
-    WordItem('Pharmacy', 'صيدلية', 'الطب والصحة'),
-    WordItem('Laboratory', 'مختبر', 'الطب والصحة'),
-    WordItem('Diagnosis', 'تشخيص', 'الطب والصحة'),
-    WordItem('Treatment', 'علاج', 'الطب والصحة'),
-    WordItem('Recovery', 'تعافٍ', 'الطب والصحة'),
-    WordItem('Symptom', 'عَرَض', 'الطب والصحة'),
-    WordItem('Infection', 'عدوى', 'الطب والصحة'),
-    WordItem('Allergy', 'حساسية', 'الطب والصحة'),
-    WordItem('Fever', 'حمى', 'الطب والصحة'),
-    WordItem('Cough', 'سعال', 'الطب والصحة'),
-    WordItem('Sneeze', 'عطس', 'الطب والصحة'),
-    WordItem('Headache', 'صداع', 'الطب والصحة'),
-    WordItem('Dizziness', 'دوخة', 'الطب والصحة'),
-    WordItem('Nausea', 'غثيان', 'الطب والصحة'),
-    WordItem('Fatigue', 'إرهاق', 'الطب والصحة'),
-    WordItem('Swelling', 'تورم', 'الطب والصحة'),
-    WordItem('Bruise', 'كدمة', 'الطب والصحة'),
-    WordItem('Bandage', 'ضمادة', 'الطب والصحة'),
-    WordItem('Thermometer', 'مقياس حرارة', 'الطب والصحة'),
-
-    // الحيوانات والطيور والحشرات والبحريات
-    WordItem('Lion', 'أسد', 'حيوانات'),
-    WordItem('Tiger', 'نمر', 'حيوانات'),
-    WordItem('Leopard', 'فهد', 'حيوانات'),
-    WordItem('Cheetah', 'فهد صياد', 'حيوانات'),
-    WordItem('Panther', 'نمر أسود', 'حيوانات'),
-    WordItem('Wolf', 'ذئب', 'حيوانات'),
-    WordItem('Fox', 'ثعلب', 'حيوانات'),
-    WordItem('Hyena', 'ضبع', 'حيوانات'),
-    WordItem('Jackal', 'ابن آوى', 'حيوانات'),
-    WordItem('Bear', 'دب', 'حيوانات'),
-    WordItem('Panda', 'باندا', 'حيوانات'),
-    WordItem('Koala', 'كوالا', 'حيوانات'),
-    WordItem('Kangaroo', 'كنغر', 'حيوانات'),
-    WordItem('Elephant', 'فيل', 'حيوانات'),
-    WordItem('Giraffe', 'زرافة', 'حيوانات'),
-    WordItem('Zebra', 'حمار وحشي', 'حيوانات'),
-    WordItem('Rhinoceros', 'وحيد القرن', 'حيوانات'),
-    WordItem('Hippopotamus', 'فرس النهر', 'حيوانات'),
-    WordItem('Gorilla', 'غوريلا', 'حيوانات'),
-    WordItem('Chimpanzee', 'شمبانزي', 'حيوانات'),
-    WordItem('Orangutan', 'إنسان الغاب', 'حيوانات'),
-    WordItem('Deer', 'أيل', 'حيوانات'),
-    WordItem('Moose', 'موظ', 'حيوانات'),
-    WordItem('Reindeer', 'رنة', 'حيوانات'),
-    WordItem('Camel', 'جمل', 'حيوانات'),
-    WordItem('Llama', 'لاما', 'حيوانات'),
-    WordItem('Alpaca', 'ألبكة', 'حيوانات'),
-    WordItem('Donkey', 'حمار', 'حيوانات'),
-    WordItem('Mule', 'بغل', 'حيوانات'),
-    WordItem('Bison', 'بيسون', 'حيوانات'),
-    WordItem('Buffalo', 'جاموس', 'حيوانات'),
-    WordItem('Boar', 'خنزير بري', 'حيوانات'),
-    WordItem('Squirrel', 'سنجاب', 'حيوانات'),
-    WordItem('Hedgehog', 'قنفذ', 'حيوانات'),
-    WordItem('Porcupine', 'نيص', 'حيوانات'),
-    WordItem('Raccoon', 'راكون', 'حيوانات'),
-    WordItem('Beaver', 'قندس', 'حيوانات'),
-    WordItem('Otter', 'ثعلب الماء', 'حيوانات'),
-    WordItem('Badger', 'غرير', 'حيوانات'),
-    WordItem('Mole', 'خلد', 'حيوانات'),
-    WordItem('Bat', 'خفاش', 'حيوانات'),
-    WordItem('Sloth', 'كسلان', 'حيوانات'),
-    WordItem('Anteater', 'آكل النمل', 'حيوانات'),
-    WordItem('Armadillo', 'أرماديلو', 'حيوانات'),
-    WordItem('Meerkat', 'ميركات', 'حيوانات'),
-    WordItem('Lemur', 'ليمور', 'حيوانات'),
-    WordItem('Peacock', 'طاووس', 'طيور'),
-    WordItem('Ostrich', 'نعامة', 'طيور'),
-    WordItem('Eagle', 'نسر', 'طيور'),
-    WordItem('Falcon', 'صقر', 'طيور'),
-    WordItem('Hawk', 'باشق', 'طيور'),
-    WordItem('Owl', 'بومة', 'طيور'),
-    WordItem('Parrot', 'ببغاء', 'طيور'),
-    WordItem('Penguin', 'بطريق', 'طيور'),
-    WordItem('Flamingo', 'نحام', 'طيور'),
-    WordItem('Swan', 'بجعة', 'طيور'),
-    WordItem('Goose', 'إوزة', 'طيور'),
-    WordItem('Duckling', 'فرخ بطة', 'طيور'),
-    WordItem('Turkey', 'ديك رومي', 'طيور'),
-    WordItem('Rooster', 'ديك', 'طيور'),
-    WordItem('Hen', 'دجاجة', 'طيور'),
-    WordItem('Chick
+    WordItem('Chin', 'ذقن', '
