@@ -63,11 +63,11 @@ class SplashScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                   decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.25),
+                    color: Colors.black.withOpacity(0.25)
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Text(
-                    'Created by Yahiaoui Mohamed Abdelrahman',
+                   ' by Yahiaoui Mohammed Abdelrahmen'.
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
